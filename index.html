@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична робота: Майстерність Markdown</title>
+    <style>
+        /* --- ПАЛІТРА ТА ОСНОВНІ СТИЛІ --- */
+        :root {
+            --color-bg: #F8F9F9;           /* Дуже світлий фон */
+            --color-card-task: #FEF9E7;    /* Ніжно-кремовий фон картки завдань */
+            --color-card-default: #FFFFFF; /* Білий фон картки */
+            --color-primary: #5DADE2;      /* Основний синій (заголовки) */
+            --color-accent: #A3D9E1;       /* Пастельний бірюзовий (кнопки) */
+            --color-text-dark: #333;
+            --color-text-medium: #555;
+            --color-task-heading: #E74C3C; /* М'який кораловий */
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text-dark);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 15px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        /* --- СТИЛІ КАРТОК --- */
+        .card {
+            background-color: var(--color-card-default);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid #EAECEE;
+        }
+        .task-card {
+            background-color: var(--color-card-task);
+        }
+        /* --- ЗАГОЛОВКИ --- */
+        h1 {
+            color: var(--color-primary);
+            text-align: center;
+            border-bottom: 3px solid var(--color-accent);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: var(--color-primary);
+            margin-top: 0;
+            font-size: 1.8em;
+        }
+        h3 {
+            color: var(--color-task-heading);
+            margin-top: 0;
+            font-size: 1.4em;
+            border-bottom: 1px dashed #F0B2A9;
+            padding-bottom: 5px;
+        }
+        /* --- КНОПКИ (ПОСИЛАННЯ) --- */
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 10px auto;
+            border-radius: 8px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+        .button.primary {
+            background-color: var(--color-accent);
+            color: var(--color-text-dark);
+            border: 2px solid var(--color-accent);
+            box-shadow: 0 4px 6px rgba(163, 217, 225, 0.5);
+        }
+        .button.primary:hover {
+            background-color: #8FD1DC;
+            transform: translateY(-1px);
+        }
+        .tool-link {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        /* --- ТАБЛИЦЯ HINT --- */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        th {
+            background-color: #EBF5FB; /* Дуже світлий синій */
+            color: var(--color-primary);
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #F0F3F4;
+        }
+        code {
+            font-family: Consolas, monospace;
+            background-color: #F4F7F8;
+            padding: 2px 4px;
+            border-radius: 3px;
+            color: #C0392B;
+        }
+        /* --- СІТКА ЗАВДАНЬ (RESPONSIVE) --- */
+        .task-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr; /* Мобільний: 1 колонка */
+            margin-bottom: 20px;
+        }
+        /* Стилі для десктопу/планшету */
+        @media (min-width: 768px) {
+            .task-grid {
+                grid-template-columns: repeat(3, 1fr); /* ПК: 3 колонки */
+            }
+        }
+        /* Стилі списків завдань */
+        .task-card ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .task-card ul li:before {
+            content: '📌';
+            margin-right: 10px;
+            color: var(--color-task-heading);
+            font-weight: bold;
+        }
+        .submission-card ol li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1>Практична робота: "Майстерність Markdown: Оформлення думок"</h1>
+
+        <div class="tool-link">
+            <p style="color: var(--color-text-medium); font-size: 1.1em;">
+                Виконуйте завдання в онлайн-редакторі:
+            </p>
+            <a href="https://markdownlivepreview.dev/" target="_blank" class="button primary">
+                📝 Перейти до Markdown Editor
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>💡 Шпаргалка з синтаксису (Hint)</h2>
+            <p>Використовуйте ці елементи, щоб зробити ваш текст стильним та структурованим:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Елемент</th>
+                        <th>Синтаксис Markdown</th>
+                        <th>Призначення</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Заголовки</strong></td>
+                        <td><code># Заголовок 1</code>, <code>## Заголовок 2</code></td>
+                        <td>Використовуйте для назви теми та розділів.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Жирний текст</strong></td>
+                        <td><code>**Важливі слова**</code></td>
+                        <td>Виділення ключових слів.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Курсив</strong></td>
+                        <td><code>*Акцент на тексті*</code></td>
+                        <td>Акцентування уваги.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Списки (марковані)</strong></td>
+                        <td><code>- Елемент списку</code></td>
+                        <td>Перелік без послідовності.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Списки (нумеровані)</strong></td>
+                        <td><code>1. Перший крок</code></td>
+                        <td>Послідовна інструкція/перелік.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Цитати</strong></td>
+                        <td><code>> Розумна думка</code></td>
+                        <td>Виділення цитат або слоганів.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Посилання</strong></td>
+                        <td><code>[Текст посилання](URL)</code></td>
+                        <td>Гіперпосилання (може бути оформлене як кнопка).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Код / Виділення</strong></td>
+                        <td><code>`текст у рамці`</code></td>
+                        <td>Виділення термінів або команд.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Розділювач</strong></td>
+                        <td><code>---</code></td>
+                        <td>Горизонтальна лінія для візуального розділення.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>🚀 Ваше завдання (Оберіть ОДИН варіант)</h2>
+        <p style="color: var(--color-text-medium);">
+            Це ваша можливість проявити себе! Не обмежуйте свою фантазію сухим текстом. Оберіть тему, яка вам справді цікава, та оформіть її професійно.
+        </p>
+
+        <div class="task-grid">
+            
+            <div class="task-card card">
+                <h3>Варіант 1: "Мій особистий топ"</h3>
+                <p><strong>Тема:</strong> Кіно, Музика, Ігри, Книги.</p>
+                <p>Створіть огляд вашого улюбленого витвору мистецтва або розваг.</p>
+                <ul>
+                    <li>Використати заголовок 1-го рівня для назви.</li>
+                    <li>Додати зображення.</li>
+                    <li>Зробити список (маркований) із плюсами та мінусами.</li>
+                    <li>Використати цитату.</li>
+                    <li>Виділити <strong>жирним</strong> шрифтом ключові імена або назви.</li>
+                    <li>Додати посилання на трейлер або офіційний сайт (у вигляді кнопки).</li>
+                </ul>
+            </div>
+
+            <div class="task-card card">
+                <h3>Варіант 2: "Туторіал: Як зробити це круто"</h3>
+                <p><strong>Тема:</strong> Ваш унікальний скіл (рецепт, монтаж, спорт).</p>
+                <p>Напишіть коротку інструкцію про те, що ви вмієте робити найкраще.</p>
+                <ul>
+                    <li>Заголовок 1-го рівня (назва гайда).</li>
+                    <li>Короткий вступ <em>курсивом</em>.</li>
+                    <li>Нумерований список для кроків (Крок 1, Крок 2...).</li>
+                    <li>Використання блоків коду (<code>`текст у рамці`</code>) для виділення інгредієнтів, команд або специфічних термінів.</li>
+                    <li>Горизонтальна лінія (<code>---</code>) для відокремлення вступу від інструкції.</li>
+                </ul>
+            </div>
+
+            <div class="task-card card">
+                <h3>Варіант 3: "Landing Page моєї мрії"</h3>
+                <p><strong>Тема:</strong> Стартап, кав'ярня, власний бренд.</p>
+                <p>Опишіть ваш ідеальний бізнес-проєкт.</p>
+                <ul>
+                    <li>Великий заголовок із назвою бренду.</li>
+                    <li>Слоган, оформлений як цитата (<code>></code>).</li>
+                    <li>Список послуг або товарів (маркований список).</li>
+                    <li><strong>Жирний текст</strong> та <em>курсив</em> для опису переваг.</li>
+                    <li>Посилання (кнопка) "Замовити" або "Дізнатися більше".</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="card submission-card">
+            <h2>📥 Як зберегти та здати роботу</h2>
+
+            <ol>
+                <li>Виконуйте завдання у лівій частині редактора <a href="https://markdownlivepreview.dev/" target="_blank">markdownlivepreview.dev</a>.</li>
+                <li>Коли робота буде готова, знайдіть кнопку для <strong>завантаження файлу</strong> (зазвичай це іконка зі стрілкою вниз або напис <strong>Download</strong>).</li>
+                <li>Натисніть її — файл у форматі **.md** автоматично збережеться на ваш комп'ютер.</li>
+                <li>Перейдіть у **Google Classroom**, відкрийте це завдання та натисніть "Додати або створити" -> "Файл".</li>
+                <li>Оберіть завантажений файл (він може мати назву <code>document.md</code> або подібним чином) і здайте роботу.</li>
+            </ol>
+        </div>
+
+        <p style="text-align: center; margin-top: 40px; font-style: italic; color: var(--color-primary); font-weight: bold; font-size: 1.2em;">
+            Бажаю натхнення! Зробіть так, щоб це було цікаво читати!
+        </p>
+
+    </div>
+
+</body>
+</html>
